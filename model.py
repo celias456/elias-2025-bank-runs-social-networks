@@ -1,5 +1,6 @@
 """ The Bank Run Model """
 import random
+import numpy as np
 from mesa import Agent, Model
 from mesa.time import BaseScheduler
 from mesa.space import ContinuousSpace
@@ -142,8 +143,19 @@ class BankRunModel(Model):
                  shock_month=12, defaulters_percent=1, annual_savers_rate_percent=2,
                  target_capital_adequacy_ratio_percent=10, affordability_test=1,
                  bank_run=1, social_shifting=1, social_shift_percent=5, social_reach=30,
-                 innovators_percent=2.5, threshold="One-scattered", mean_threshold=50):
+                 innovators_percent=2.5, threshold="One-scattered", mean_threshold=50,
+                 seed=None):
         super().__init__()
+
+        # Optional seed for the random number generators. The model draws
+        # random numbers from Python's "random" module, from NumPy and from
+        # Mesa's own generator (self.random), which Mesa seeds with the same
+        # "seed" argument. With seed=None (the default) nothing is seeded and
+        # every run is different, as in the simulations of the paper.
+        if seed is not None:
+            random.seed(seed)
+            np.random.seed(seed)
+
         self.num_households = num_households
         self.num_banks = 1
         self.loan_type = loan_type
