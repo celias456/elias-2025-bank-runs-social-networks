@@ -185,4 +185,3 @@ dependencies:
       - watchfiles==0.21.0
       - wcwidth==0.2.13
       - websockets==12.0
-prefix: C:\Users\celias\Anaconda3\envs\bank_run_model
