@@ -68,9 +68,9 @@ With `shock = 1`, one percent of the borrowers default in month 12 (`defaulters_
 
 ### The results files of the paper
 
-The 20 files from which the tables and figures of the paper were calculated are archived on Harvard Dataverse: DATAVERSE_DOI_PENDING. They are 124 to 138 MB each, 2.6 GB together, and are not in this repository. `MANIFEST.csv` in the archive lists each file with its size, its SHA-256 checksum and its parameters.
+The 20 files from which the tables and figures of the paper were calculated are 124 to 138 MB each, 2.6 GB together, and are not in this repository. They are available from the author on request, as the article's data availability statement says.
 
-**The simulations of the paper were run without random number seeds, so the code cannot produce these 20 files again.** A new run gives results that are close to those in the paper but not equal to them. The archived files are the record of the simulations of the paper; with them, the tables and figures are reproduced exactly.
+**The simulations of the paper were run without random number seeds, so the code cannot produce these 20 files again.** A new run gives results that are close to those in the paper but not equal to them. The author's files are the record of the simulations of the paper; with them, the tables and figures are reproduced exactly.
 
 ### Layout of a results file
 
@@ -96,7 +96,7 @@ A file made by `run_experiments.py` has one more column, `seed`, which is equal 
 
 There are three ways to get the files `1.csv` to `20.csv`. Put them in the folder of the code.
 
-**(a) Download the files of the paper** from Harvard Dataverse (see [Data](#data)). This is the only way to get the numbers and figures of the paper exactly.
+**(a) Ask the author for the files of the paper** (see [Data](#data)). This is the only way to get the numbers and figures of the paper exactly.
 
 **(b) Run the experiments with seeds:**
 
@@ -154,8 +154,8 @@ Checked on 19 December 2026 on Windows 11 with Python 3.13.11, Mesa 2.3.0, NumPy
 
 | Result | Status | How it was checked |
 |---|---|---|
-| Tables 1 to 5 | Reproduced exactly from the files of the paper: all 20 distinct rows, 140 values, including the nine "N/A" entries of Table 4 | `make_tables.py` on the 20 archived files. The calculation cells of `analysis.ipynb` were also run on `20.csv`, with the same result. |
-| Figures 3 to 7 | `plots.ipynb` draws the five figures from the files of the paper without error. Figure 4 was compared by eye with the figure file that the author saved: the curves are the same. The other four were not compared. | `plots.ipynb` on the archived files |
+| Tables 1 to 5 | Reproduced exactly from the files of the paper: all 20 distinct rows, 140 values, including the nine "N/A" entries of Table 4 | `make_tables.py` on the 20 files of the paper. The calculation cells of `analysis.ipynb` were also run on `20.csv`, with the same result. |
+| Figures 3 to 7 | `plots.ipynb` draws the five figures from the files of the paper without error. Figure 4 was compared by eye with the figure file that the author saved: the curves are the same. The other four were not compared. | `plots.ipynb` on the files of the paper |
 | A new run without seeds | The model runs without error and gives files with the layout of the files of the paper | Two replications of experiment 15 with the call in `analysis.ipynb`; four replications each of experiments 3, 9 and 16 with the code of v1.0.0 |
 | Runs with seeds repeat exactly | Confirmed for six replications of each of experiments 1, 4, 9, 16 and 20: the files from a run with one process and from a run with four processes are identical | `run_experiments.py` |
 | Runs with seeds are close to the paper | Experiment 1, 1000 replications: 78.80, 28.05, 25.40, 11.27, 4.59, 4.00, 2.06, against 77.30, 28.77, 26.20, 11.51, 4.66, 4.00, 2.24 in the first row of Table 1 | `run_experiments.py 1`, then the calculation of `make_tables.py` |
@@ -171,7 +171,6 @@ Checked on 19 December 2026 on Windows 11 with Python 3.13.11, Mesa 2.3.0, NumPy
 
 - In the Heterogeneous-Uniform model the thresholds are whole numbers from 1 to 99 (`1 + random.randint(0, 98)`); the article says that they are uniformly distributed between 0 and 100 percent.
 - In the Heterogeneous-Normal model a threshold is 1 plus a normal draw with mean 50 and standard deviation 50, rounded; a value below 0 or above 100 is replaced by 50 (the parameter `mean_threshold`). Footnote 8 of the article says that such a value is set to the arithmetic mean of all the thresholds.
-- The article's data availability statement says that the data are available from the author on request. They are now archived as described under [Data](#data).
 
 ## Versions
 

@@ -4,7 +4,7 @@ __pycache__/
 .ipynb_checkpoints/
 
 # Simulation results (about 130 MB per file; the files of the paper are
-# archived on Harvard Dataverse, see the README)
+# not in this repository, see the README)
 /[0-9].csv
 /[0-9][0-9].csv
 
